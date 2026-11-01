@@ -1,0 +1,9 @@
+.done {
+    color: gray;
+    text-decoration: line-through;
+}
+
+.actions,
+.done span {
+    margin-left: 0.5rem;
+}

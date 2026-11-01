@@ -1,0 +1,82 @@
+@page "/todos/create"
+@using FluentValidation
+@using Microsoft.AspNetCore.Components.Forms
+@using MyApp.Contracts
+@using MyApp.Web
+@using Polly
+@inject TodoClient Client
+@inject IValidator<CreateTodoRequest> Validator
+@inject NavigationManager Navigation
+@inject ILogger<CreateTodo> Logger
+
+<PageTitle>Nouvelle tâche</PageTitle>
+<h1>Nouvelle tâche</h1>
+
+<EditForm EditContext="editContext" OnSubmit="SubmitAsync" FormName="create-todo">
+    <ValidationSummary />
+    <label for="title">Titre</label>
+    <InputText id="title" @bind-Value="Model!.Title" />
+    <ValidationMessage For="() => Model!.Title" />
+    <button type="submit">Créer</button>
+</EditForm>
+<a href="/todos">Retour à la liste</a>
+
+@code {
+    [SupplyParameterFromForm(FormName = "create-todo")]
+    private CreateTodoRequest? Model { get; set; }
+
+    private EditContext editContext = default!;
+    private ValidationMessageStore messages = default!;
+
+    protected override void OnInitialized()
+    {
+        Model ??= new CreateTodoRequest();
+        editContext = new EditContext(Model);
+        messages = new ValidationMessageStore(editContext);
+    }
+
+    private async Task SubmitAsync()
+    {
+        var model = Model
+            ?? throw new InvalidOperationException("Modèle de formulaire absent.");
+        messages.Clear();
+        var validation = await Validator.ValidateAsync(model);
+        if (!validation.IsValid)
+        {
+            foreach (var failure in validation.Errors)
+                messages.Add(editContext.Field(failure.PropertyName), failure.ErrorMessage);
+
+            editContext.NotifyValidationStateChanged();
+            return;
+        }
+
+        CreateTodoResult result;
+        try
+        {
+            result = await Client.CreateAsync(model, CancellationToken.None);
+        }
+        catch (Exception exception)
+            when (exception is HttpRequestException or ExecutionRejectedException)
+        {
+            Logger.LogError(exception, "Création de tâche impossible.");
+            messages.Add(new FieldIdentifier(model, ""),
+                "La création a échoué. Vérifiez la disponibilité du service.");
+            editContext.NotifyValidationStateChanged();
+            return;
+        }
+
+        if (result.Errors is not null)
+        {
+            foreach (var (field, errors) in result.Errors)
+            {
+                var target = field == nameof(CreateTodoRequest.Title) ? field : "";
+                messages.Add(editContext.Field(target), errors);
+            }
+
+            editContext.NotifyValidationStateChanged();
+            return;
+        }
+
+        Navigation.NavigateTo("/todos", forceLoad: true);
+    }
+}

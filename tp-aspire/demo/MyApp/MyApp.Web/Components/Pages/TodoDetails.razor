@@ -1,0 +1,48 @@
+@page "/todos/{Id:int}"
+@using MyApp.Contracts
+@using MyApp.Web
+@using Polly
+@inject TodoClient Client
+@inject ILogger<TodoDetails> Logger
+
+<PageTitle>Détail de la tâche</PageTitle>
+
+@if (error is not null)
+{
+    <p role="alert">@error</p>
+}
+else if (notFound)
+{
+    <p>Cette tâche n'existe pas.</p>
+}
+else if (todo is not null)
+{
+    <h1>@todo.Title</h1>
+    <p>Statut : @(todo.IsCompleted ? "terminée" : "à faire")</p>
+}
+<a href="/todos">Retour à la liste</a>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private TodoResponse? todo;
+    private bool notFound;
+    private string? error;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        error = null;
+        try
+        {
+            todo = await Client.GetTodoAsync(Id, CancellationToken.None);
+            notFound = todo is null;
+        }
+        catch (Exception exception)
+            when (exception is HttpRequestException or ExecutionRejectedException)
+        {
+            Logger.LogError(exception, "Lecture de la tâche {Id} impossible.", Id);
+            error = "Le service des tâches est indisponible. Réessayez plus tard.";
+        }
+    }
+}

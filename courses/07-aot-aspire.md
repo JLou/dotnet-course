@@ -72,6 +72,11 @@ Students should be able to:
 
 ## Preparation and follow-up
 
+- The [two-part Aspire workshop](../tp-aspire/README.md) provides the pair project's
+  technical foundation. Reuse its orchestration for the integration exercise;
+  [Part 2](../tp-aspire/partie-2-keycloak.md) adds a prepared Keycloak realm and
+  guided authentication/authorization work. Schedule that work separately or as
+  supported independent work rather than adding it to this session's 180 minutes.
 - Prepare known-good AOT and Aspire samples and verify prerequisites on lab machines.
 - Have a non-AOT fallback and a pre-restored Aspire sample available.
 - Pairs should freeze feature scope, test their demo from a clean start, and prepare a concise architecture explanation.

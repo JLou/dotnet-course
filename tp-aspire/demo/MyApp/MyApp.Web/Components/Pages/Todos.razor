@@ -1,0 +1,53 @@
+@page "/todos"
+@using MyApp.Contracts
+@using MyApp.Web
+@using Polly
+@inject TodoClient Client
+@inject ILogger<Todos> Logger
+
+<PageTitle>Tâches</PageTitle>
+<h1>Tâches</h1>
+<a href="/todos/create">Nouvelle tâche</a>
+
+@if (error is not null)
+{
+    <p role="alert">@error</p>
+}
+else if (todos is null)
+{
+    <p>Chargement…</p>
+}
+else if (todos.Count == 0)
+{
+    <p>Aucune tâche.</p>
+}
+else
+{
+    <ul>
+        @foreach (var todo in todos)
+        {
+            <TodoRow @key="todo.Id" Todo="todo">
+                <a href="@($"/todos/{todo.Id}")">Détail</a>
+            </TodoRow>
+        }
+    </ul>
+}
+
+@code {
+    private List<TodoResponse>? todos;
+    private string? error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            todos = await Client.GetTodosAsync(CancellationToken.None);
+        }
+        catch (Exception exception)
+            when (exception is HttpRequestException or ExecutionRejectedException)
+        {
+            Logger.LogError(exception, "Lecture des tâches impossible.");
+            error = "Le service des tâches est indisponible. Réessayez plus tard.";
+        }
+    }
+}

@@ -69,6 +69,9 @@ Students should be able to:
 
 ## Preparation and follow-up
 
+- Continue the persistence sections of [the API/Blazor workshop](../tp-aspire/partie-1-api-blazor.md)
+  outside the coding test. Its initial `EnsureCreatedAsync` approach is explicitly
+  a development-only baseline; use the migration lesson to explain schema evolution.
 - Run the assessment starter from a clean checkout on the exact lab environment.
 - Make database creation predictable and provide a resettable test database strategy.
 - Pairs should integrate a basic persistent data path into their project.

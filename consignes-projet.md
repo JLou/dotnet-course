@@ -17,6 +17,20 @@ L’application devra être composée :
 Le choix du sujet est libre : choisissez un besoin qui vous intéresse et imaginez
 une application qui y apporte une réponse pertinente.
 
+## Point de départ : le TP Aspire
+
+Le [TP Aspire, API et Blazor](./tp-aspire/README.md) sert de **base au projet à
+rendre en fin de trimestre**. Vous pouvez reprendre la solution construite
+pendant ce TP et l'adapter à votre sujet :
+
+- la première partie met en place l'API ASP.NET Core, le front Blazor, SQL Server
+  et la validation des données ;
+- la seconde ajoute Keycloak, l'authentification et les autorisations.
+
+Le TP fournit un socle technique, pas un projet terminé. Vous devez développer
+les fonctionnalités propres à votre besoin et respecter l'ensemble des
+contraintes ci-dessous, notamment les pages, les tables liées et les rôles.
+
 ## Dates importantes
 
 - **Présentation de l’application : le 14 décembre 2026.**

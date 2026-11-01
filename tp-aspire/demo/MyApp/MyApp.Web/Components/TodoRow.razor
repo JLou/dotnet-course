@@ -1,0 +1,18 @@
+@using MyApp.Contracts
+
+<li class="@(Todo.IsCompleted ? "done" : null)">
+    @Todo.Title
+    @if (Todo.IsCompleted)
+    {
+        <span>(terminée)</span>
+    }
+    <span class="actions">@ChildContent</span>
+</li>
+
+@code {
+    [Parameter, EditorRequired]
+    public TodoResponse Todo { get; set; } = default!;
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

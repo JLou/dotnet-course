@@ -1,0 +1,25 @@
+@ApiService_HostAddress = https://localhost:7379
+
+GET {{ApiService_HostAddress}}/api/todos
+Accept: application/json
+
+###
+
+GET {{ApiService_HostAddress}}/api/todos/1
+Accept: application/json
+
+###
+
+POST {{ApiService_HostAddress}}/api/todos
+Content-Type: application/json
+
+{ "title": "Acheter du pain" }
+
+###
+
+POST {{ApiService_HostAddress}}/api/todos
+Content-Type: application/json
+
+{ "title": "   " }
+
+###

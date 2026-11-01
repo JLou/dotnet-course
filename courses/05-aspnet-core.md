@@ -72,6 +72,11 @@ Keep persistence in memory for this session so EF Core can be introduced coheren
 
 ## Preparation and follow-up
 
+- Use [Part 1 of the Aspire/API/Blazor workshop](../tp-aspire/partie-1-api-blazor.md)
+  as the detailed companion for HTTP, ASP.NET Core, FluentValidation, and Blazor
+  SSR. It is the technical foundation for the end-of-trimester project, not an
+  additional complete workshop to fit into this session. Keep SQL persistence
+  for Session 6; the remaining Blazor work can continue independently.
 - Prepare an API starter sample and a short request collection or `.http` file.
 - Keep the example domain small and compatible with the later EF Core exercise.
 - Ask pairs to write a few endpoint examples and expected outcomes before Session 6.
