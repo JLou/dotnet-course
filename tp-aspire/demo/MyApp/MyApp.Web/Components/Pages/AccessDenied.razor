@@ -1,0 +1,17 @@
+@page "/access-denied"
+@using Microsoft.AspNetCore.Authorization
+@attribute [AllowAnonymous]
+
+<h1>Accès refusé</h1>
+<p>Votre compte ne possède pas les droits nécessaires.</p>
+<a href="/todos">Retour à la liste</a>
+
+@code {
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    protected override void OnInitialized()
+    {
+        HttpContext.Response.StatusCode = StatusCodes.Status403Forbidden;
+    }
+}

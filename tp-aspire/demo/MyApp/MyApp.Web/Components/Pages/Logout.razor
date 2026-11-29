@@ -1,0 +1,24 @@
+@page "/logout"
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Authentication.Cookies
+@attribute [Authorize]
+
+<h1>Déconnexion</h1>
+<EditForm Model="form" OnSubmit="LogoutAsync" FormName="logout">
+    <button type="submit">Confirmer la déconnexion</button>
+</EditForm>
+
+@code {
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    private readonly object form = new();
+
+    private async Task LogoutAsync()
+    {
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        await HttpContext.SignOutAsync("oidc",
+            new AuthenticationProperties { RedirectUri = "/todos" });
+    }
+}

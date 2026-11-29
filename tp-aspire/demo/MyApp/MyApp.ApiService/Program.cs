@@ -1,5 +1,7 @@
 using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using MyApp.Contracts;
 using MyApp.Persistence;
 
@@ -12,6 +14,27 @@ builder.Services.AddDbContext<TodoDbContext>(options =>
         builder.Configuration.GetConnectionString("todos")
         ?? throw new InvalidOperationException("Connexion 'todos' absente.")));
 builder.Services.AddScoped<IValidator<CreateTodoRequest>, CreateTodoValidator>();
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.Authority = builder.Configuration["Authentication:Authority"]
+            ?? throw new InvalidOperationException("Authority absente.");
+        options.Audience = builder.Configuration["Authentication:Audience"]
+            ?? throw new InvalidOperationException("Audience absente.");
+        options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
+        options.MapInboundClaims = false;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            NameClaimType = "preferred_username",
+            RoleClaimType = "role"
+        };
+    });
+
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("TodoUser", policy => policy.RequireAuthenticatedUser().RequireRole("user"))
+    .AddPolicy("TodoAdmin", policy => policy.RequireAuthenticatedUser().RequireRole("admin"));
 
 var app = builder.Build();
 
@@ -28,6 +51,9 @@ app.UseExceptionHandler(new ExceptionHandlerOptions
     StatusCodeSelector = exception =>
         exception is BadHttpRequestException badRequest ? badRequest.StatusCode : 500
 });
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.Use(async (context, next) =>
 {
@@ -69,7 +95,19 @@ app.MapPost("/api/todos", async (
 
     return Results.Created($"/api/todos/{todo.Id}",
         new TodoResponse(todo.Id, todo.Title, todo.IsCompleted));
-});
+}).RequireAuthorization("TodoUser");
+
+app.MapDelete("/api/todos/{id:int}", async (
+    int id, TodoDbContext db, CancellationToken ct) =>
+{
+    var todo = await db.Todos.FindAsync([id], ct);
+    if (todo is null)
+        return Results.NotFound();
+
+    db.Todos.Remove(todo);
+    await db.SaveChangesAsync(ct);
+    return Results.NoContent();
+}).RequireAuthorization("TodoAdmin");
 
 app.MapDefaultEndpoints();
 app.Run();

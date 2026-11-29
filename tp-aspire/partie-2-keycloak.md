@@ -80,8 +80,8 @@ Pour l'import fourni, les adresses de référence sont :
 | Service | Adresse |
 |---|---|
 | Front Blazor | `https://localhost:7240` |
-| Keycloak | `http://localhost:8090` |
-| Authority | `http://localhost:8090/realms/todo-course` |
+| Keycloak | `https://localhost:8090` |
+| Authority | `https://localhost:8090/realms/todo-course` |
 | Callback OIDC | `https://localhost:7240/signin-oidc` |
 | Callback de déconnexion | `https://localhost:7240/signout-callback-oidc` |
 
@@ -131,7 +131,7 @@ Au premier démarrage :
 4. Dans les credentials de `todo-web`, relevez ou régénérez le secret du client.
    Ne le copiez pas dans un fichier versionné.
 5. Ouvrez le document de découverte :
-   `http://localhost:8090/realms/todo-course/.well-known/openid-configuration`.
+   `https://localhost:8090/realms/todo-course/.well-known/openid-configuration`.
    Comparez son `issuer` à l'authority choisie.
 
 **Attention au volume :** l'import au démarrage ne remplace pas un realm déjà
@@ -141,7 +141,8 @@ dans une instance de développement neuve. Ne supprimez pas un volume partagé
 ou contenant des données à conserver.
 
 Le realm est une configuration **locale de cours**, pas une configuration de
-production : `sslRequired: "none"` autorise le HTTP de développement de Keycloak.
+production : `sslRequired: "none"` assouplit l'exigence TLS de Keycloak pour
+le développement local.
 En production, imposez HTTPS au serveur et au realm. Ne publiez ni export
 contenant des credentials, ni jetons, ni
 captures d'écran avec des secrets.
@@ -159,7 +160,7 @@ Dans la configuration de développement de l'API :
 ```json
 {
   "Authentication": {
-    "Authority": "http://localhost:8090/realms/todo-course",
+    "Authority": "https://localhost:8090/realms/todo-course",
     "Audience": "todo-api"
   }
 }
@@ -224,9 +225,7 @@ app.MapDelete("/api/todos/{id:int}", async (
 
 L'API valide la signature à partir des clés publiées par Keycloak, l'émetteur,
 l'audience et la durée de validité. Ne désactivez pas ces contrôles pour faire
-disparaître un `401`. Le HTTP de Keycloak et `RequireHttpsMetadata = false`
-sont une concession **au développement local uniquement** ; un déploiement
-réel doit utiliser HTTPS.
+disparaître un `401`. 
 
 - Sans jeton valide : `401 Unauthorized`, pas une redirection HTML vers Keycloak.
 - Avec jeton valide mais rôle insuffisant : `403 Forbidden`.
@@ -252,7 +251,7 @@ Dans la configuration de développement du web :
 ```json
 {
   "Authentication": {
-    "Authority": "http://localhost:8090/realms/todo-course",
+    "Authority": "https://localhost:8090/realms/todo-course",
     "ClientId": "todo-web"
   }
 }

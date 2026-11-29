@@ -7,7 +7,9 @@
 
 <PageTitle>Tâches</PageTitle>
 <h1>Tâches</h1>
-<a href="/todos/create">Nouvelle tâche</a>
+<AuthorizeView Policy="TodoUser">
+    <a href="/todos/create">Nouvelle tâche</a>
+</AuthorizeView>
 
 @if (error is not null)
 {

@@ -1,0 +1,76 @@
+@page "/admin"
+@using Microsoft.AspNetCore.Authorization
+@using MyApp.Contracts
+@using MyApp.Web
+@using Polly
+@attribute [Authorize(Policy = "TodoAdmin")]
+@inject TodoClient Client
+@inject ILogger<Admin> Logger
+
+<PageTitle>Administration</PageTitle>
+<h1>Administration</h1>
+<p>La suppression des tâches est une opération d'administration.</p>
+
+@if (message is not null)
+{
+    <p role="alert">@message</p>
+}
+
+@if (todos is not null)
+{
+    <ul>
+        @foreach (var todo in todos)
+        {
+            <li>
+                @todo.Title
+                <form method="post" @formname="@($"delete-{todo.Id}")" @onsubmit="() => DeleteAsync(todo.Id)">
+                    <AntiforgeryToken />
+                    <button type="submit">Supprimer</button>
+                </form>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    private List<TodoResponse>? todos;
+    private string? message;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            todos = await Client.GetTodosAsync(CancellationToken.None);
+        }
+        catch (Exception exception)
+            when (exception is HttpRequestException or ExecutionRejectedException)
+        {
+            Logger.LogError(exception, "Lecture des tâches impossible.");
+            message = "Le service des tâches est indisponible.";
+        }
+    }
+
+    private async Task DeleteAsync(int id)
+    {
+        try
+        {
+            await Client.DeleteAsync(id, CancellationToken.None);
+        }
+        catch (HttpRequestException exception)
+        {
+            Logger.LogError(exception, "Suppression impossible.");
+            message = exception.StatusCode switch
+            {
+                System.Net.HttpStatusCode.Unauthorized => "Session expirée : reconnectez-vous.",
+                System.Net.HttpStatusCode.Forbidden => "Droits insuffisants.",
+                _ => "La suppression a échoué."
+            };
+            return;
+        }
+
+        HttpContext.Response.Redirect("/admin");
+    }
+}

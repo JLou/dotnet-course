@@ -1,4 +1,6 @@
 @page "/todos/create"
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Policy = "TodoUser")]
 @using FluentValidation
 @using Microsoft.AspNetCore.Components.Forms
 @using MyApp.Contracts
@@ -19,9 +21,14 @@
     <ValidationMessage For="() => Model!.Title" />
     <button type="submit">Créer</button>
 </EditForm>
+@if (sessionExpired)
+{
+    <p><a href="/login">Se reconnecter</a></p>
+}
 <a href="/todos">Retour à la liste</a>
 
 @code {
+    private bool sessionExpired;
     [SupplyParameterFromForm(FormName = "create-todo")]
     private CreateTodoRequest? Model { get; set; }
 
@@ -59,8 +66,13 @@
             when (exception is HttpRequestException or ExecutionRejectedException)
         {
             Logger.LogError(exception, "Création de tâche impossible.");
-            messages.Add(new FieldIdentifier(model, ""),
-                "La création a échoué. Vérifiez la disponibilité du service.");
+            var text = exception is HttpRequestException { StatusCode: System.Net.HttpStatusCode.Unauthorized }
+                ? "Session expirée : reconnectez-vous."
+                : exception is HttpRequestException { StatusCode: System.Net.HttpStatusCode.Forbidden }
+                    ? "Droits insuffisants."
+                    : "La création a échoué. Vérifiez la disponibilité du service.";
+            messages.Add(new FieldIdentifier(model, ""), text);
+            sessionExpired = text.StartsWith("Session");
             editContext.NotifyValidationStateChanged();
             return;
         }

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit" Version="1.7*" />
+    <ProjectReference Include="..\Pipeline\Pipeline.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\pipeline.example.json" Link="Data\pipeline.example.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\pipeline.json" Link="Data\pipeline.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

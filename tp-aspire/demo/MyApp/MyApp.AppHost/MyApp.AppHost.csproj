@@ -15,6 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.Keycloak" Version="13.6.4-preview.1.26523.11" />
     <PackageReference Include="Aspire.Hosting.SqlServer" Version="13.6.4" />
   </ItemGroup>
 
