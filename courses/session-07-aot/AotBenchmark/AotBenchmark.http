@@ -1,0 +1,4 @@
+@baseUrl = http://127.0.0.1:5188
+
+### Fixed dataset used for the load test
+GET {{baseUrl}}/todos

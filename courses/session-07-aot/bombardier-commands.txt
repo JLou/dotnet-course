@@ -1,0 +1,4 @@
+& 'C:\dev\bin\bombardier.exe' -c 32 -d 2s -l http://127.0.0.1:5188/todos
+& 'C:\dev\bin\bombardier.exe' -c 32 -d 10s -l http://127.0.0.1:5188/todos
+& 'C:\dev\bin\bombardier.exe' -c 32 -d 10s -l http://127.0.0.1:5188/todos
+& 'C:\dev\bin\bombardier.exe' -c 32 -d 10s -l http://127.0.0.1:5188/todos

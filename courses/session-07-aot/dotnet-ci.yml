@@ -1,0 +1,26 @@
+# Copy to .github/workflows/dotnet-ci.yml in the project repository.
+# Replace MySolution.sln with the actual solution or project path.
+name: .NET CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore MySolution.sln
+      - name: Build
+        run: dotnet build MySolution.sln --configuration Release --no-restore
+      - name: Test
+        run: dotnet test MySolution.sln --configuration Release --no-build --no-restore

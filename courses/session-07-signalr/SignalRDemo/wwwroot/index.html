@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalR — notifications en direct</title>
+  <style>
+    body { font: 1rem system-ui, sans-serif; max-width: 42rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
+    form { display: flex; gap: .5rem; }
+    input { flex: 1; min-width: 0; padding: .5rem; }
+    button { padding: .5rem 1rem; }
+    #status { font-weight: 600; }
+    li { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>Notifications en direct</h1>
+  <p>Ouvrez cette page dans deux onglets : chaque message apparaît dans les deux.</p>
+  <p id="status" role="status">Connexion en cours…</p>
+  <form id="form">
+    <label for="message">Message</label>
+    <input id="message" maxlength="200" required autocomplete="off">
+    <button id="send" type="submit" disabled>Envoyer</button>
+  </form>
+  <h2>Messages reçus</h2>
+  <ul id="messages" aria-live="polite"></ul>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+  <script src="/demo.js"></script>
+</body>
+</html>

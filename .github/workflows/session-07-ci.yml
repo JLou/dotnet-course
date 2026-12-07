@@ -1,0 +1,63 @@
+name: Session 7 - .NET CI
+
+on:
+  push:
+    paths:
+      - 'courses/session-07-aot/AotBenchmark/**'
+      - 'testing/**'
+      - '.github/workflows/session-07-ci.yml'
+  pull_request:
+    paths:
+      - 'courses/session-07-aot/AotBenchmark/**'
+      - 'testing/**'
+      - '.github/workflows/session-07-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: jit
+            publish-aot: 'false'
+          - mode: aot
+            publish-aot: 'true'
+    env:
+      PROJECT: courses/session-07-aot/AotBenchmark/AotBenchmark.csproj
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore "$PROJECT" --runtime linux-x64
+
+      - name: Build
+        run: dotnet build "$PROJECT" --configuration Release --runtime linux-x64 --no-restore
+
+      - name: Test
+        working-directory: testing
+        run: dotnet test --project solution/FestivalPlanner.Tests/FestivalPlanner.Tests.csproj --configuration Release
+
+      - name: Publish
+        run: >-
+          dotnet publish "$PROJECT" --configuration Release --runtime linux-x64
+          --self-contained true --no-restore
+          -p:PublishAot=${{ matrix.publish-aot }} --output publish
+
+      - name: Upload published application
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-${{ matrix.mode }}-linux-x64
+          path: publish/
+          if-no-files-found: error
