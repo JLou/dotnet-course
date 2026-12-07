@@ -9,3 +9,7 @@ TestResults/
 .vs/
 .idea/
 .vscode/
+
+## do not leak
+eval-1/rendus/
+examen-semestre/

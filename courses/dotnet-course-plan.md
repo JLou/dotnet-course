@@ -105,19 +105,20 @@ Test doubles and test seams are deferred to Session 4, where dependency injectio
 | 15 min | Debrief and review |
 | **180 min** | **Total** |
 
-### Session 7 — AOT, Aspire, and project integration
+### Session 7 — AOT, GitHub Actions, and SignalR
 
-**Learning goals:** Understand when ahead-of-time compilation is useful, try an AOT publish, and use Aspire to orchestrate a local distributed application.
+**Learning goals:** Understand AOT trade-offs, read a GitHub Actions workflow, and explain SignalR through instructor-led demonstrations. Aspire is introduced in the existing workshop.
 
 | Time | Activity |
 |---:|---|
-| 25 min | AOT: concepts, trade-offs, and appropriate use cases |
-| 30 min | Configure and try an AOT publish |
+| 30 min | AOT: concepts and trade-offs |
+| 25 min | Instructor demonstration: publish and benchmark a small API |
 | 10 min | Break |
-| 35 min | Aspire and local distributed-app orchestration |
-| 45 min | Integrate a project API and supporting service with Aspire where appropriate |
-| 25 min | Project readiness review |
-| 10 min | Wrap-up and presentation preparation |
+| 30 min | GitHub Actions concepts |
+| 25 min | Instructor demonstration: .NET CI workflow |
+| 30 min | SignalR concepts and use cases |
+| 20 min | Instructor demonstration: live notifications |
+| 10 min | Questions and wrap-up |
 | **180 min** | **Total** |
 
 ### Session 8 — Pair-project presentations
@@ -144,7 +145,7 @@ Test doubles and test seams are deferred to Session 4, where dependency injectio
 - **Session 4:** Review the design and identify dependencies and background-work needs.
 - **Session 5:** Demonstrate a working API slice.
 - **Session 6:** Add persistent data access with EF Core.
-- **Session 7:** Integrate relevant topics such as a worker, AOT publishing, or Aspire orchestration; prepare the presentation.
+- **Session 7:** Study AOT, GitHub Actions, and SignalR through instructor-led demonstrations; project work and presentation preparation continue independently.
 - **Session 8:** Present the finished project.
 
 Students can develop the project between class meetings during the trimester; that independent work is outside the 24 contact hours.
@@ -157,5 +158,5 @@ Students can develop the project between class meetings during the trimester; th
 - [Session 4 — Dependency injection, IoC, and workers](./04-di-workers.md)
 - [Session 5 — ASP.NET Core APIs](./05-aspnet-core.md)
 - [Session 6 — EF Core and coding test 2](./06-efcore-test2.md)
-- [Session 7 — AOT, Aspire, and project integration](./07-aot-aspire.md)
+- [Session 7 — AOT, GitHub Actions, and SignalR](./07-aot-aspire.md)
 - [Session 8 — Pair-project presentations](./08-project-presentations.md)
